@@ -1,23 +1,57 @@
 {
-  "apiVersion": 1,
+  "apiVersion": 2,
   "id": "backtick.calendar",
   "name": "Calendar",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "DDDASHXD",
   "description": "Browse dated note titles and calendar events by month. Optional automation reads a local Docker demo feed on a schedule and when notes are created.",
   "license": "UNLICENSED",
   "repository": "https://github.com/DDDASHXD/backtick-plugin-calendar",
   "view": "Open calendar",
-  "permissions": ["notes.read", "storage", "network", "automation"],
+  "permissions": [
+    "notes.read",
+    "storage",
+    "network",
+    "automation"
+  ],
   "collections": [
     {
       "name": "events",
-      "indexes": ["date"]
+      "indexes": [
+        "date"
+      ]
     }
   ],
   "jobs": {
     "minutes": 15,
-    "events": ["note.created"],
-    "endpoint": "http://calendar-feed:8080/events"
-  }
+    "events": [
+      "note.created"
+    ],
+    "action": "events"
+  },
+  "presentation": {
+    "scope": "workspace",
+    "icon": "calendar"
+  },
+  "actions": [
+    {
+      "id": "events",
+      "scope": "workspace",
+      "method": "GET",
+      "url": "http://calendar-feed:8080/events",
+      "label": "Import calendar events"
+    }
+  ],
+  "settings": [
+    {
+      "scope": "instance",
+      "fields": [
+        {
+          "name": "fallback",
+          "label": "Include undated notes by modification date",
+          "type": "boolean"
+        }
+      ]
+    }
+  ]
 }
