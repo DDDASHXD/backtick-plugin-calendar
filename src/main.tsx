@@ -1,3 +1,4 @@
+import { mount } from "@backticknotes/plugin-sdk"
 import { createRoot } from "react-dom/client"
 import { useEffect, useState } from "react"
 import { app } from "@backticknotes/plugin-sdk"
@@ -105,4 +106,8 @@ const Calendar = () => {
   )
 }
 
-createRoot(document.getElementById("root")!).render(<Calendar />)
+mount((element) => {
+  const root = createRoot(element)
+  root.render(<Calendar />)
+  return root
+})

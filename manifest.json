@@ -1,32 +1,22 @@
 {
-  "apiVersion": 2,
+  "apiVersion": 3,
   "id": "backtick.calendar",
   "name": "Calendar",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "author": "DDDASHXD",
   "description": "Browse dated note titles and calendar events by month. Optional automation reads a local Docker demo feed on a schedule and when notes are created.",
   "license": "UNLICENSED",
   "repository": "https://github.com/DDDASHXD/backtick-plugin-calendar",
   "view": "Open calendar",
-  "permissions": [
-    "notes.read",
-    "storage",
-    "network",
-    "automation"
-  ],
   "collections": [
     {
       "name": "events",
-      "indexes": [
-        "date"
-      ]
+      "indexes": ["date"]
     }
   ],
   "jobs": {
     "minutes": 15,
-    "events": [
-      "note.created"
-    ],
+    "events": ["note.created"],
     "action": "events"
   },
   "presentation": {
@@ -53,5 +43,6 @@
         }
       ]
     }
-  ]
+  ],
+  "scopes": ["workspace"]
 }
